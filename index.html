@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>摸鱼OS · 打工人专属操作系统</title>
+    <meta
+      name="description"
+      content="摸鱼OS · 一台装着 11 个打工人小应用的复古像素桌面，按 F2 切换经营分析表。"
+    />
+    <link rel="stylesheet" href="styles/desktop.css" />
+    <link rel="stylesheet" href="styles/workbook.css" />
+    <link rel="stylesheet" href="styles/extras.css" />
+  </head>
+  <body>
+    <div id="osShell">
+      <main id="desktop">
+        <div id="icons"></div>
+        <button id="cat" aria-label="摸摸小猫" title="摸摸小猫"></button>
+        <div id="nap">
+          <span>Z</span>
+          <span>z</span>
+          <span>z</span>
+        </div>
+      </main>
+      <footer id="bar">
+        <button class="start up" aria-expanded="false">开始</button>
+        <i class="sep"></i>
+        <button id="deskBtn" title="显示桌面" aria-label="显示桌面"></button>
+        <i class="sep"></i>
+        <div id="tasks" class="grow"></div>
+        <button class="up flex" id="panic" title="紧急切换工作表 (F2)" aria-label="紧急切换 F2">
+          <i>X</i>
+          <span>老板键</span>
+          F2
+        </button>
+        <div class="tray">
+          <button id="storage" title="本地存储信息"></button>
+          <button id="sound"></button>
+          <button id="clock"></button>
+        </div>
+      </footer>
+      <div id="menu" class="menu" hidden>
+        <div class="brand">
+          摸鱼OS
+          <small>98</small>
+        </div>
+        <nav></nav>
+      </div>
+      <div id="calendar" class="menu" hidden></div>
+      <div id="hint" role="status" hidden></div>
+    </div>
+    <section id="book" aria-label="公司年度经营数据分析表" inert>
+      <div id="xCaption" class="xrow">
+        <svg width="21" height="21" viewBox="0 0 24 24">
+          <path fill="white" d="M1 3L15 1v22L1 21zM16 4H23V20H16V18H21V16H16V14H21V12H16V10H21V8H16Z" />
+          <path fill="#217346" d="M4 7H7L9 10L11 7H13L10 12L13 17H10L8.5 14L7 17H4L7 12Z" />
+        </svg>
+        <button class="xQuick" data-do="保存" title="保存 (Ctrl+S)">
+          <svg width="16" height="16">
+            <path
+              fill="none"
+              stroke="white"
+              stroke-width="1.4"
+              d="M1.5 1.5H12L14.5 4V14.5H1.5Z M5 2V6H11V2M4 14V9H12V14"
+            />
+          </svg>
+        </button>
+        <button class="xQuick" data-do="撤销" title="撤销 (Ctrl+Z)" style="font:21px Arial">↶</button>
+        <button class="xQuick" data-do="重做" title="重做 (Ctrl+Y)" style="font:21px Arial">↷</button>
+        <strong>公司年度经营数据分析表.xlsx - Excel</strong>
+        <span class="grow"></span>
+        <span class="xUser" style="margin-right:16px">
+          财务管理部　
+          <span style="border:1px solid #cce4d5;border-radius:50%;padding:2px 5px">财</span>
+        </span>
+        <button class="xCtrl" data-do="收起功能区" title="收起功能区">─</button>
+        <button class="xCtrl" data-do="全屏" title="全屏">□</button>
+        <button class="xCtrl" id="xExit" title="关闭 (F2)" style="font-size:21px">×</button>
+      </div>
+      <div id="xNav" class="xrow"></div>
+      <div id="ribbon" class="xrow"></div>
+      <div class="xrow" id="formula">
+        <input id="address" aria-label="名称框" autocomplete="off" />
+        <span style="color:#aaa">⋮</span>
+        <div class="xrow">
+          <button data-do="取消" title="取消">×</button>
+          <button data-do="确认" title="输入">✓</button>
+          <button data-do="函数" title="插入函数">
+            <i style="font:bold italic 17px Georgia">ƒx</i>
+          </button>
+        </div>
+        <input id="expr" aria-label="公式栏" autocomplete="off" spellcheck="false" />
+      </div>
+      <div id="sheetView" tabindex="0" aria-label="工作表">
+        <div id="surface">
+          <table id="grid"></table>
+          <div id="graphs"></div>
+          <input id="cellEdit" hidden autocomplete="off" spellcheck="false" aria-label="编辑单元格" />
+        </div>
+      </div>
+      <div class="xrow" id="sheetTabs"></div>
+      <div class="xrow" id="xStatus">
+        <span id="xState">就绪</span>
+        <span class="xUser">　辅助功能：一切就绪</span>
+        <span class="grow"></span>
+        <span class="xUser" id="xStat"></span>
+        <button data-do="网格线" title="网格线" style="background:#d8d8d8">▦</button>
+        <button data-do="缩小">−</button>
+        <input type="range" aria-label="缩放" min="60" max="150" step="5" value="100" id="xZoom" />
+        <button data-do="放大">+</button>
+        <span id="xPercent">100%</span>
+      </div>
+      <div id="xPopup" hidden></div>
+    </section>
+    <script src="src/core.js"></script>
+    <script src="src/icons.js"></script>
+    <script src="src/apps/clock.js"></script>
+    <script src="src/apps/reports.js"></script>
+    <script src="src/apps/wood.js"></script>
+    <script src="src/apps/lunch.js"></script>
+    <script src="src/effects.js"></script>
+    <script src="src/apps/resign.js"></script>
+    <script src="src/apps/pancake.js"></script>
+    <script src="src/apps/reply.js"></script>
+    <script src="src/apps/bingo.js"></script>
+    <script src="src/apps/salary-run.js"></script>
+    <script src="src/desktop.js"></script>
+    <script src="src/workbook.js"></script>
+  </body>
+</html>

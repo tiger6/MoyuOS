@@ -1,0 +1,641 @@
+'use strict';
+// 手绘像素图标，缩放时保留硬边
+const palette = {
+  k: '#141332',
+  b: '#1139b1',
+  u: '#2171f6',
+  a: '#55cfff',
+  h: '#b7f6ff',
+  w: '#fff',
+  s: '#c2c3c8',
+  d: '#63637c',
+  n: '#784127',
+  o: '#f78420',
+  y: '#ffca27',
+  l: '#ffef88',
+  r: '#e52c34',
+  p: '#ff9caa',
+  m: '#ff6782',
+  g: '#037548',
+  j: '#53d55a',
+  v: '#bcfa77',
+  t: '#a25a2c',
+  c: '#ffd9a3',
+  f: '#fef4d6',
+  e: '#b87bff',
+  q: '#7939c4',
+};
+const icons = {};
+function sprite(id, rows) {
+  const map = rows.trim().split(/\s+/),
+    c = document.createElement('canvas'),
+    g = c.getContext('2d');
+  c.width = Math.max(...map.map((r) => r.length));
+  c.height = map.length;
+  map.forEach((r, y) =>
+    [...r].forEach((v, x) => {
+      if (palette[v]) {
+        g.fillStyle = palette[v];
+        g.fillRect(x, y, 1, 1);
+      }
+    })
+  );
+  icons[id] = c.toDataURL();
+}
+function icon(id, w = 22) {
+  return '<img alt="" width="' + w + '" src="' + icons[id] + '">';
+}
+sprite(
+  'home',
+  `
+.............kkk..........
+............khhwk.........
+............khawk...kk....
+.............kkk...khak...
+........kkkkkkk.....kk....
+.......kuuaaaaakkk........
+......kuaahhhhaaauk.......
+.kk..kuaahwwwwhhaaak......
+kaukkuahwwwaaaaaaauuk.....
+khauuahwaaaaaaakkwaauk....
+khaauaaaaaaauuakkuuauk....
+.kauuaaauuuauuaaaauuuk....
+..kbuaukkkkauupppuuukk....
+.kauuukaaauuwwwwwwwwk.....
+khaauuukuukwwwwwwwwk......
+khaukkuukkhhhhhhhhk.......
+kauk..kkbbuuuuukkk........
+.kk.....kkkkkkk...........
+`
+);
+sprite(
+  'pay',
+  `
+...........kk..kk......
+..........klokkyyk.....
+.........kwyyyyoyk.....
+..........kyooook......
+...........knnnk.......
+..........krrrmrk......
+.........kkkkkkkrk.....
+........kylllyyykok....
+.......kylwlyyyyoork...
+......kyllynyyynyyok...
+.....kyllyyynynyyyook..
+....kylwlyyyynyyyyyyok.
+....kyllyyynnnnnyyyyok.
+...kylllyyyyynyyyyyyook
+...kyylyyyynnnnnyyyyook
+...kyyyyyyyyynyyyyyoook
+...koyyyyyyyynyyyyooook
+..koyyyyyyyyyyyyooooonk
+..knooyyyyyyyyoooooonk.
+...kknooooooooooonnkk..
+.....kkkkkkkkkkkkkk....
+`
+);
+sprite(
+  'loo',
+  `
+............kkkkkkkkk.
+...........kwwwwwwwwsk
+...........khhhhhhhhdk
+...........kkkkkkkkkkk
+............kwwwwwwsk.
+............kddwwwwsk.
+............kwwwwwwsk.
+............kwwwwwwsk.
+..kkkkkkkkkkkwwwwwwsk.
+.kssssssssssskhhhhhsk.
+.kwwwwwwwwwwwkssssssk.
+..kkkkkkkkkkkkkkkkkkk.
+..kwwwwwwwwwhhssk..sk.
+..kwwwwwwwwhhssk..sk..
+...kwwwwwwhhssk..sk...
+....kkhhhhhsskkssk....
+......kkssskwwssk.....
+.......kwwwwwhhsk.....
+......kwwwwwwhhssk....
+......khhhhhhhsssk....
+......kkkkkkkkkkkk....
+`
+);
+sprite(
+  'time',
+  `
+..kkkkk........kkkkk..
+.krmmrrk..kk..krmmrrk.
+krmrrrrrkksskkrrrrrrrk
+krrrkkkkkkkkkkkkkkrrrk
+krkkkrrrrrrrrrrrrkkkrk
+.kkkrrrkkkkkkkkrrrkkk.
+..krrkkwwwwkwwwkkrrk..
+.krrkwwwwwwkwwwwwkrrk.
+.krkwwwwwwwkwwwwwwkrk.
+knrkwwwwwwwkwwwwwwkrnk
+krkwwwwwwwwkwwwwwwwkrk
+krkwkkwwwwwkkwwwkkwkrk
+krkwwwwwwwwwkkwwwwwkrk
+knrkwwwwwwwwwkkwwwkrnk
+.krkwwwwwwwwwwwwwwkrk.
+.krrkwwwwwwkwwwwwkrrk.
+..krrkkhwwwkwwhkkrrk..
+...knrrkkkkkkkkrrnk...
+..kddknrrrrrrrrnkddk..
+..ksdk.kkkkkkkk.ksdk..
+..kkk............kkk..
+`
+);
+sprite(
+  'wood',
+  `
+.....................kk..
+....................ktyk.
+...........kkkk....ktyok.
+..........klyyok..ktyok..
+.........kylloyokktyok...
+.........kyyyootktyok....
+..........kootttkyok.....
+...........kkkk..kk......
+......kkkkkkkkkk.........
+....kkoyyoooooootkk......
+...koyllloooooooootk.....
+..koylloooooottttootk....
+.koylooooottkkkkktootk...
+.koyooooottkknnnkktootk..
+kooooooottkknnnnnktootk..
+kootttootkknnnnkkktoottk.
+kottntttkkttkkkkttootttk.
+ktnnkkkknnttttttttootttk.
+.ktnnnnttttooooooottttnk.
+..kttttttoooooootttttnk..
+...kktttttttttttttnnkk...
+.....kknnnnnnnnnnnkk.....
+......kkkkkkkkkkkk.......
+......krrmmmmrrrrk.......
+.....kkkkkkkkkkkkkk......
+`
+);
+sprite(
+  'food',
+  `
+..............k.....k.
+.............kok..kkoK
+............kok.kkook.
+....k......kokkkookk..
+...kwk....kokkookk....
+....k....kokookk......
+.......kkkkokk........
+.....kkwwwwkk.........
+...kkwwwwwwwwkk.......
+..kwwhhhhwwwwwwkk.....
+.kwwwwwwwwehwwwwwk....
+kwwwhwwwwwwwwwwwwwk...
+khhhhhhhhhhhhhhhhhk...
+kkkkkkkkkkkkkkkkkkk...
+krrrrrrrrrrrrrrrrrk...
+.kwrrwrrwrrwrrwrrk....
+.krrrrrrrrrrrrrrnk....
+..knrrrrrrrrrrnnk.....
+...kknnnnnnnnnkk......
+.....kkkkkkkkk........
+.....kwwwwwhhk........
+.....kkkkkkkkk........
+`.replace('K', 'k')
+);
+sprite(
+  'quiz',
+  `
+..............kk......
+.............kyk......
+............klyk......
+....kkkkk..klyykkk....
+..kkwpppmkkkyyyyk.....
+.kwwpppmppmkkyyk.kkk..
+.kppppmppppmkymkkppmk.
+kppppmppppppkmppppppmk
+kwppmppppppppppppppmkk
+kwpppppppppppppppppmk.
+kpppppkkwpppppkkwpppmk
+.kppppkkkpppppkkkpppmk
+kpppppppppppppppppppmk
+kppprrrpppkpkppprrrmmk
+kmpppppppppkppppppmkk.
+.kmmpppmpppppmpmmmmk..
+..kkkkkmmpppmmkkkkk...
+.......kkkkkk.........
+`
+);
+sprite(
+  'desk',
+  `
+.kkkkkkkkkkkkkk.
+.kwwwwwwwwwwwsk.
+.kwkkkkkkkkkksk.
+.kwkaaaaaaabksk.
+.kwkaauuuubuksk.
+.kwkuaauubbbksk.
+.kwkubbubbbbksk.
+.kwkkkkkkkkkksk.
+.kwwwwwwwwggssk.
+.kkkkkkkkkkkkkk.
+....kssssssk....
+..kkkkkkkkkkkk..
+.kwwwwwwwwwwwsk.
+.ksssssskkkjjdk.
+.kkkkkkkkkkkkkk.
+`
+);
+sprite(
+  'sound',
+  `
+.......k.......
+......klk...k..
+.....klyk....k.
+....klyyk.k..k.
+.kkkklkyk..k..k
+klloklkyk..k..k
+kyyoklkyk..k..k
+koooklkyk..k..k
+.kkkkooyk.k..k.
+.....kook....k.
+......kok...k..
+.......k.......
+`
+);
+sprite(
+  'mute',
+  `
+.......k........
+......klk.......
+.....klyk.......
+....klyyk.r...r.
+.kkkklkyk.rr.rr.
+klloklkyk..rrr..
+kyyoklkyk...r...
+koooklkyk..rrr..
+.kkkkooyk.rr.rr.
+.....kook.r...r.
+......kok.......
+.......k........
+`
+);
+sprite(
+  'disk',
+  `
+.kkkkkkkkkkkkk.
+kbkwwwwwwwkskbk
+kbkwwwwwwwkskbk
+kbkssssssskskbk
+kbkkkkkkkkkkkbk
+kbbbbbbbbbbbbbk
+kbkkkkkkkkkkkbk
+kbkwwwwwwwwwkbk
+kbkssssssssskbK
+kbkwwwwwwwwwkbk
+kbkssssssssskbk
+kbkrrrrrrrrrkbk
+.kkkkkkkkkkkkkk
+`.toLowerCase()
+);
+sprite(
+  'bulb',
+  `
+.......k.......
+..k....k....k..
+...k.......k...
+.....kkkkk.....
+....kylllyk....
+...kylwwlyk....
+kk.kywyyyyk.kk.
+...kyynyynk....
+....kynynk.....
+...kkkyykkk....
+..k..kssk..k...
+.....kkkkk.....
+.....kssk......
+......kk.......
+`
+);
+sprite(
+  'gear',
+  `
+......kkk......
+..kk..kwk..kk..
+.kwkkkkskkkswk.
+..kswwwwwwwsk..
+..kswwkkkwwsk..
+kkkwwkdddkwwkkk
+kwswwkdddkwsssk
+kkkswkdddksskkk
+..kssskkksssk..
+..kswsssssssk..
+.ksskkkskkkssk.
+..kk..ksk..kk..
+......kkk......
+`
+);
+sprite(
+  'coin',
+  `
+....kkkkkk....
+..kkllllyykk..
+.klyyyyyyyyok.
+klyynyyyynyook
+klyyynyyyneyok
+klyyyynynyyook
+klyynnnnnnyook
+klyyyyynyyyook
+kyyynnnnnnyook
+koyyyyynyyyook
+.koyyyyyyyook.
+..kkooooookk..
+....kkkkkk....
+`.replace('e', 'y')
+);
+const glyphs = [
+  [
+    '..##....##...##.',
+    '..##....##...##.',
+    '#####.##########',
+    '..##....##...##.',
+    '..##...########.',
+    '..##...##....##.',
+    '..###..########.',
+    '.###...##....##.',
+    '####...########.',
+    '..##......##....',
+    '..##..##########',
+    '..##.....####...',
+    '..##....##..##..',
+    '..##...##....##.',
+    '####..##......##',
+    '.......#......#.',
+  ],
+  [
+    '.....##.........',
+    '....#########...',
+    '...##.....##....',
+    '..##.....##.....',
+    '.##############.',
+    '..##...##....##.',
+    '..##...##....##.',
+    '..#############.',
+    '..##...##....##.',
+    '..##...##....##.',
+    '..#############.',
+    '................',
+    '................',
+    '################',
+    '################',
+    '................',
+  ],
+  [
+    '..............',
+    '...########...',
+    '..##########..',
+    '.###......###.',
+    '###........###',
+    '###........###',
+    '###........###',
+    '###........###',
+    '###........###',
+    '###........###',
+    '###........###',
+    '.###......###.',
+    '..##########..',
+    '...########...',
+    '..............',
+    '..............',
+  ],
+  [
+    '..............',
+    '..##########..',
+    '.############.',
+    '###........###',
+    '###...........',
+    '###...........',
+    '.##########...',
+    '..##########..',
+    '..........###.',
+    '...........###',
+    '###........###',
+    '###........###',
+    '.############.',
+    '..##########..',
+    '..............',
+    '..............',
+  ],
+];
+sprite(
+  'logo',
+  glyphs[0].map((_, i) => glyphs.map((a) => a[i].replaceAll('#', 'b')).join('..')).join(' ')
+);
+const fav = document.createElement('link');
+fav.rel = 'icon';
+fav.href = icons.home;
+document.head.append(fav);
+sprite(
+  'resign',
+  `
+....kkkkkkkkkk......
+....kwwwwwwwwsk.....
+....kwrrrrrrwkwk....
+....kwwwwwwwwkkkk...
+....kwdddddwwwwwk...
+....kwwwwwwwwwwwk...
+....kwdddddddhwwk...
+....kwwwwwwwwwwwk...
+.kkkkkkkkkkkkkkkkkkk
+klyyyyyyyyyyyyyyyyyk
+kklloyyyyyyyyyyyookk
+kykllloyyyyyyyooolyk
+kyykkllloyyyooolkkyk
+kyyookklllooolkkooyk
+kyoooyykklllkkkkrmkk
+kooyyyyyykkkkrmmrmrk
+koyyyyyyyyyykrmrrnrk
+kkkkkkkkkkkkkrrrnrk.
+.............krrrk..
+..............krk...
+...............k....
+`
+);
+sprite(
+  'pie',
+  `
+......d.....d....d......
+.....s.....s....s.......
+......s.....s....s......
+.....d.....d....d.......
+.........kkkkkkk........
+......kkklllllyykk......
+....kklyyoyyyyyyookk....
+...klyyoyyylyjoyyoyok...
+..klyyyyllyyyyooyyyok...
+..kyyyjyyyooyyylyyyok...
+..kooyyoyyylyjyyyyook...
+...kkooyyyyyyyyyookk..kk
+.kkkkkkkkkkkkkkkkkkkkkddk
+khhssssssssssssssshhdddk
+.kddbbbbbbbbbbbbddkkkkk.
+..kdddbbbbbbbdddk.......
+...kkdddddddddkk........
+.....kkkkkkkkk..........
+`
+);
+sprite(
+  'talk',
+  `
+..kkkkkkkkkkkkk......
+.kwwwwwwwwwwwwwk.....
+kwhhhhhhhhhhhhwk.....
+kwhuuuuuuuuuhhwk.....
+kwhhhhhhhhhhhhwk.....
+kwhuuuuuukkkkkkkkkk..
+kwhhhhhhkwwwwwwwwwwk.
+kwhhhhhkwvvvvvvvvvvwk
+.kkkwhhkvvvvvvvvvvvjk
+...kwkkkvvkkvvvvkkvjk
+...kk..kvvkkvvvvkkvjk
+...k...kvvvvvvvvvvvjk
+.......kvvvvkkkkvvvjk
+.......kjvvvvvvvvvvjk
+........kjjjjjjjjvjk.
+.........kkkkkkkkvjK.
+.................kkk.
+..................kk.
+`.toLowerCase()
+);
+sprite(
+  'bingo',
+  `
+...kk....kk....kk....
+..ksdk..ksdk..ksdk...
+.kkwdkkkkwdkkkkwdkkk.
+krkwdkrkkwdkrkkwdkrmk
+krkdkkrkkdkkrkkdkkrrk
+krrrrrrrrrrrrrrrrrrrk
+kkkkkkkkkkkkkkkkkkkkk
+kwwwwwswwwwwwswwwwwsk
+kwjjjwswwwwwwswwwwwsk
+kwjgjwswwkkwwswwkkwsk
+kwjjjwswwwwwwswwwwwsk
+ksssssssssssssssssssk
+kwwwwwswvjjjwswwwwwsk
+kwwkkwswjgjjwswwkkwsk
+kwwwwwswjjjjwswwwwwsk
+ksssssssssssssssssssk
+kwwwwwswwwwwwswjjjwsk
+kwwkkwswwkkwwswjgjwsk
+kwwwwwswwwwwwswjjjwsk
+.ksssssssssssssssssk.
+..kkkkkkkkkkkkkkkkk..
+`
+);
+sprite(
+  'wallet',
+  `
+............kkkk.....
+..........kkvvjkk....
+........kkvvgjkjjk...
+......kkvvgjjkjgjk...
+....kkvvgjjjkjgjjjk..
+..kklllyyjkkgjjjvjk..
+.klllllyykkjjjvvkk...
+klyyyyyyookkkkkkkkk..
+kkyyyoookkkctttttttk.
+kckkkkkkcoooooooootk.
+kcoooooooooooooooook.
+kcoooccccccckkkkkkkkk
+kcoooooooooookyyyyyyk
+kcoooooooooookylwkyyk
+kcoooooooooookyykkyyk
+kcoooooooooookyyyyyyk
+kcoooooooooookkkkkkkk
+ktooooooooooooooootk.
+.kttttttttttttttttkk.
+..kkkkkkkkkkkkkkkkk..
+`
+);
+sprite(
+  'boss',
+  `
+....kkkkkkk.....
+..kkdddddddkk...
+.kddkkkkkkdddk..
+.kdkkccccckddk..
+.kkcccccccckkk..
+.kckkkcckkkcck..
+kckwhhkkwhhkkck.
+kcckkkcckkkccck.
+.kccccccccccck..
+..kcccdddccck...
+...kkccccckk....
+..kbdkccckdbk...
+.kbbdwkrkwdbbk..
+kbbbduwrwudbbbk.
+kbbbbuwrwubbbbk.
+kkkkkkkkkkkkkkk.
+`
+);
+sprite(
+  'staff',
+  `
+....kkkkkkk.....
+..kkddkkkkkkk...
+.kddkkkkkkkkkk..
+.kkkkkkckkkcck..
+.kkcckccccccck..
+.kkcccccccccck..
+.kckkkcccakkkk..
+kcckwhkkkwhhkk..
+kcckkkccckkkck..
+.kcccccccccck...
+..kkcccddcck....
+...kkkccckk.....
+..kwhhkrkhwk....
+.kwwhhwrwhhwk...
+.kwhhhwrwhhhk...
+.kkkkkkkkkkkk...
+..kbbkkkbbbk....
+..kkkk.kkkkk....
+`
+);
+sprite(
+  'gift',
+  `
+..kkkkkkkkkkk..
+.krrrrrrrrrrrk.
+krmmmmmmmmmmmrk
+krkkkkkkkkkkkrk
+krrrryyyyyrrrrk
+krrrylllllyrrrk
+krrrylyyylyrrrk
+krrrylllllyrrrk
+krrrryyyyyrrrrk
+krrrrrrrrrrrrrk
+krrrrrrrrrrrrrk
+.kkkkkkkkkkkkk.
+`
+);
+sprite(
+  'bill',
+  `
+.kkkkkkkkkkkkk.
+.kwwwwwwwwwwwk.
+.kwrrrrrrrrrwk.
+.kwwwwwwwwwwwk.
+.kwddddddwwwwk.
+.kwwwwwwwwwwwk.
+.kwddddddddwwk.
+.kwwwwwwwwwwwk.
+.kwwwwwrrrrwwk.
+.kwwwwwwwwwwwk.
+.kwwwwwwwwwwwk.
+.kwkkwwkkwwkkk.
+.kk..kk..kk....
+`
+);
+
+icons.sprint = icons.wallet;

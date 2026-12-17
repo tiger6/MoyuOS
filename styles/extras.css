@@ -1,0 +1,754 @@
+/* 新一批桌面快捷方式，按列排列 */
+#icons {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, 1fr);
+  column-gap: 6px;
+}
+#menu nav button {
+  padding: 5px 12px;
+  min-height: 39px;
+}
+#menu nav {
+  padding-bottom: 3px;
+}
+#menu .brand {
+  align-self: stretch;
+}
+#tasks {
+  overflow: auto;
+  scrollbar-width: none;
+}
+#tasks:has(.task:nth-child(8)) .task {
+  justify-content: center;
+  min-width: 32px;
+  padding: 0 4px;
+}
+#tasks:has(.task:nth-child(8)) .task span {
+  display: none;
+}
+@media (max-height: 610px) {
+  #menu nav button {
+    padding: 3px 8px;
+    min-height: 32px;
+  }
+  #menu nav img {
+    width: 24px;
+  }
+}
+@media (max-height: 475px) {
+  #icons {
+    grid-template-rows: repeat(4, 1fr);
+    column-gap: 0;
+  }
+}
+@media (max-width: 650px) {
+  #icons {
+    column-gap: 0;
+  }
+  .task {
+    min-width: 29px;
+  }
+  .shortcut {
+    width: 99px;
+  }
+}
+@media (max-width: 960px) and (min-width: 651px) {
+  .shortcut {
+    font-size: 13px;
+    width: 94px;
+  }
+  #icons {
+    column-gap: 0;
+    left: 4px;
+  }
+}
+@media (max-width: 370px) and (max-height: 475px) {
+  .shortcut {
+    width: 89px;
+    font-size: 12px;
+  }
+}
+.gamebox {
+  display: grid;
+  gap: 13px;
+  text-align: center;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pixelburst {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  animation: scatter 0.93s cubic-bezier(0.17, 0.63, 0.41, 1) forwards;
+}
+@keyframes scatter {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--bx), var(--by)) rotate(500deg);
+    opacity: 0;
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(3px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+.gamebox .btn {
+  white-space: normal;
+  min-width: 0;
+}
+.gamebox .btn.on {
+  box-shadow: var(--down);
+  background: #000080;
+  color: white;
+}
+.gamebox .flex > button:not(.fixed) {
+  flex: 1;
+}
+.gamebox h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.gamebox select {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  border-radius: 0;
+  color: #181828;
+  padding: 7px;
+  background: white;
+  box-shadow: var(--down);
+  border: 0;
+}
+.gamebox .small {
+  font-size: 13px;
+}
+.gamebox .tipbar {
+  padding: 8px 10px;
+  background: #fffde7;
+  color: #353141;
+  line-height: 1.5;
+  font-size: 14px;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+}
+.gamebox .tipbar strong {
+  color: #8a3300;
+}
+.gamebox .display {
+  background: #081d2d;
+  color: #9dfcb1;
+  font: bold 15px 'Courier New', 'Microsoft YaHei', sans-serif;
+  padding: 9px 11px;
+}
+#osShell[inert] .gamebox *,
+.window:not(.active) .gamebox * {
+  animation-play-state: paused !important;
+}
+/* 电子离职申请 */
+.letterbox {
+  background: #fffef3;
+  padding: 18px 18px 12px;
+  text-align: left;
+  line-height: 1.6;
+}
+.letterbox h3 {
+  text-align: center;
+  font: 700 23px SimSun, serif;
+  letter-spacing: 6px;
+  margin: 0 auto 12px;
+  padding: 0 0 10px;
+  border-bottom: 3px double #aa3427;
+  color: #a92920;
+}
+.letterbox textarea {
+  background: repeating-linear-gradient(#fffef3 0 26px, #b7c6d3 26px 27px);
+  line-height: 27px;
+  margin: 0 0 8px;
+  resize: none;
+  height: 82px;
+  padding: 0;
+  box-shadow: none;
+  display: block;
+  font-family: KaiTi, serif;
+  font-size: 17px;
+}
+.stamped {
+  position: absolute;
+  right: 28px;
+  bottom: 19px;
+  border-radius: 50%;
+  border: 4px double #c12225;
+  color: #be1223;
+  background: #ffe8decc;
+  box-shadow: 0 0 0 2px #ba1122;
+  transform: rotate(-18deg);
+  width: 101px;
+  height: 101px;
+  text-align: center;
+  padding: 10px 0;
+  font: bold 14px/1.55 SimSun, serif;
+  animation: stamp 0.38s both;
+}
+.stamped b {
+  display: block;
+  font-size: 21px;
+}
+@keyframes stamp {
+  0% {
+    scale: 3;
+    opacity: 0;
+  }
+  70% {
+    scale: 0.8;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.skyline {
+  height: 112px;
+  background: linear-gradient(#71c6ff, #e5fbff 76%, #7bba5b 76% 82%, #4a566a 82%);
+  position: relative;
+  overflow: hidden;
+}
+.skyline:before {
+  content: '';
+  position: absolute;
+  inset: 20% 0 24%;
+  background: repeating-linear-gradient(90deg, #83b3c4 0 6px, transparent 6px 14px),
+    repeating-linear-gradient(#83b3c4 0 6px, #eff6e3 6px 11px);
+  clip-path: polygon(
+    0 28%,
+    12% 28%,
+    12% 50%,
+    26% 50%,
+    26% 4%,
+    37% 4%,
+    37% 70%,
+    53% 70%,
+    53% 16%,
+    62% 16%,
+    62% 50%,
+    72% 50%,
+    72% 40%,
+    84% 40%,
+    84% 70%,
+    95% 70%,
+    95% 15%,
+    100% 15%,
+    100% 100%,
+    0 100%
+  );
+}
+.skyline:after {
+  content: '';
+  position: absolute;
+  inset: auto 2px 7px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 40px);
+}
+.office {
+  position: absolute;
+  bottom: 17%;
+  left: 5%;
+  background: #d1cdcf;
+  padding: 5px 8px 0;
+  box-shadow: 0 0 0 2px #222846;
+  font-size: 12px;
+  color: #142144;
+}
+.office:after {
+  display: block;
+  width: 26px;
+  height: 32px;
+  content: '';
+  background: linear-gradient(90deg, #172448 48%, #87add1 48% 55%, #172448 55%);
+  margin: 4px auto 0;
+}
+.runner {
+  position: absolute;
+  left: 27%;
+  bottom: 15%;
+  animation: bob 0.6s steps(2) infinite alternate;
+}
+.freed .runner {
+  animation: leaveOffice 1.5s steps(17) forwards, bob 0.14s steps(2) 12 alternate;
+}
+@keyframes leaveOffice {
+  to {
+    left: 79%;
+  }
+}
+.freedom {
+  position: absolute;
+  left: 32%;
+  top: 14px;
+  font-weight: bold;
+  font-size: 14px;
+  background: #fffbe5;
+  padding: 4px 6px;
+  border: 2px solid #222846;
+  animation: pop 0.3s both;
+}
+/* 摆摊 */
+.stove {
+  height: 211px;
+  background: linear-gradient(transparent 76%, #7b3f28 76% 81%, #532d22 81%),
+    repeating-linear-gradient(90deg, transparent 0 33px, #ebbea2 33px 35px),
+    repeating-linear-gradient(#ffe1b8 0 33px, #ebbea2 33px 35px);
+}
+.awning {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, #cd3933 0 25px, #fff4cc 25px 50px);
+  box-shadow: 0 4px #542535;
+}
+.order {
+  background: #a62a29;
+  color: #fff7c8;
+  border: 2px solid #662027;
+  padding: 4px 14px;
+  position: relative;
+  top: 7px;
+  font-size: 16px;
+  display: inline-block;
+  box-shadow: 2px 3px #4d211a, inset 0 0 0 2px #ffce73;
+}
+.fry {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+  width: 166px;
+  height: 58px;
+  z-index: 2;
+}
+.fry:before {
+  content: '';
+  position: absolute;
+  width: 84px;
+  height: 12px;
+  right: -61px;
+  top: 17px;
+  transform: rotate(-10deg);
+  box-shadow: 0 0 0 3px #190f24, inset 0 4px #bb6642;
+  background: #78312a;
+}
+.fry:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #303951;
+  border: 4px solid #171526;
+  box-shadow: inset 0 3px #8ca1ab, 0 7px #121426;
+}
+.flatbread {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 49px;
+  z-index: 3;
+  width: 135px;
+  height: 61px;
+  border: 4px solid #9c440f;
+  border-radius: 50%;
+  box-shadow: 0 5px #9c440f, inset 0 0 0 5px #ffe380, inset 0 -10px #ffb33a;
+  background: radial-gradient(ellipse at 22% 38%, #e08f21 0 5%, transparent 6%),
+    radial-gradient(ellipse at 72% 68%, #df7c26 0 5%, transparent 6%),
+    radial-gradient(ellipse at 62% 21%, #e08f21 0 4%, transparent 5%), #ffd25b;
+  color: #8c3d08;
+  font: bold 25px/52px KaiTi, serif;
+}
+.flatbread.toss {
+  animation: toss 0.6s ease-in-out;
+}
+@keyframes toss {
+  50% {
+    transform: translateY(-65px) rotateX(180deg) rotateZ(-12deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+.fire {
+  position: absolute;
+  bottom: 6px;
+  width: 100%;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.fire i {
+  background: #ff9425;
+  width: 18px;
+  height: 33px;
+  clip-path: polygon(0% 76%, 50% 0%, 100% 76%, 80% 100%, 18% 100%);
+  box-shadow: inset 0 -10px #fff171;
+  animation: flame 0.18s steps(3) infinite alternate;
+  transform-origin: bottom;
+}
+.fire i:nth-child(even) {
+  animation-delay: -0.18s;
+}
+@keyframes flame {
+  to {
+    scale: 1 1.46;
+  }
+}
+.vapor {
+  position: absolute;
+  font: bold 32px Arial;
+  color: white;
+  bottom: 105px;
+  animation: steam 1.3s infinite linear;
+  text-shadow: 1px 1px #ce9674;
+}
+@keyframes steam {
+  to {
+    transform: translate(10px, -42px);
+    opacity: 0;
+  }
+}
+.heat {
+  height: 30px;
+  position: relative;
+  margin: 0 3px;
+  background: linear-gradient(90deg, #90dafa, #ffcc46 42%, #f6652a 90%);
+  border: 2px solid #281b2c;
+}
+.target {
+  position: absolute;
+  height: 100%;
+  width: 23%;
+  left: 38.5%;
+  background: #47bb4e;
+  color: #003c16;
+  font: bold 13px/26px sans-serif;
+}
+.needle {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  background: #151632;
+  box-shadow: 0 0 0 1px white;
+  translate: -50% 0;
+}
+@media (max-width: 420px) {
+  .gamebox .btn {
+    padding: 6px;
+    font-size: 14px;
+  }
+  .fry:before {
+    right: -46px;
+  }
+  .letterbox {
+    padding: 14px;
+  }
+  .letterbox textarea {
+    font-size: 15px;
+  }
+}
+
+/* 飞鸽传书 */
+.transcript {
+  padding: 14px;
+  background: #eef0f5;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  min-height: 220px;
+  align-content: start;
+}
+.chatline {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+.chatline:last-child {
+  flex-direction: row-reverse;
+}
+.chatline > img {
+  padding: 4px;
+  border: 1px solid #647289;
+  background: #c1d6f6;
+}
+.chatline:last-child > img {
+  background: #ffd893;
+}
+.msgwrap {
+  max-width: 78%;
+}
+.chatline small {
+  color: #475772;
+  font-size: 12px;
+}
+.chatline:last-child small {
+  display: block;
+  text-align: right;
+}
+.bubble {
+  margin-top: 4px;
+  position: relative;
+  padding: 9px 11px;
+  background: white;
+  line-height: 1.55;
+  box-shadow: 1px 2px #0002;
+  user-select: text;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.bubble:before {
+  position: absolute;
+  content: '';
+  right: 100%;
+  border: 6px solid transparent;
+  border-right-color: white;
+  top: 10px;
+}
+.chatline:last-child .bubble {
+  background: #a6ed82;
+}
+.chatline:last-child .bubble:before {
+  left: 100%;
+  right: auto;
+  border-right-color: transparent;
+  border-left-color: #a6ed82;
+}
+.bubble i {
+  width: 6px;
+  height: 6px;
+  background: #264023;
+  display: inline-block;
+  margin: 2px;
+  animation: bob 0.32s infinite alternate;
+}
+.bubble i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.bubble i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+#talk .gamebox input {
+  height: 37px;
+  margin: 0;
+  font-size: 14px;
+  min-width: 0;
+  flex: 1;
+}
+#talk .gamebox .fixed {
+  max-width: 86px;
+}
+#talk .modes {
+  gap: 5px;
+}
+#talk .modes button {
+  padding: 6px 4px;
+}
+.callboard {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #192546;
+  color: #e0faff;
+}
+.callboard img {
+  animation: bob 0.55s steps(2) alternate infinite;
+}
+.callboard strong {
+  color: #ffde61;
+}
+.bgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 7px;
+  background: #101d3c;
+  perspective: 480px;
+}
+.bgrid button {
+  height: clamp(42px, 7.3vh, 60px);
+  background: #fffbe1;
+  color: #15244c;
+  box-shadow: inset -3px -3px #d6c69c, inset 2px 2px white;
+  padding: 0 2px;
+  font-weight: bold;
+  font-size: 14px;
+  position: relative;
+}
+.bgrid button:hover {
+  background: #fff3a6;
+}
+.bgrid button.marked {
+  background: #88e69b;
+  color: #033a36;
+  box-shadow: inset 2px 2px #399451;
+  animation: turntile 0.35s;
+}
+.bgrid button.marked:after {
+  position: absolute;
+  right: 3px;
+  top: 0;
+  content: '✓';
+  font: bold 13px Arial;
+  color: #087237;
+}
+.bgrid button.line {
+  background: #ffda45;
+  color: #663201;
+  box-shadow: inset 2px 2px #ea9716;
+  animation: flashTile 0.85s steps(2) 3;
+}
+@keyframes turntile {
+  from {
+    transform: rotateX(120deg);
+  }
+}
+@keyframes flashTile {
+  50% {
+    background: #ffb846;
+  }
+}
+.road {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #182245;
+  background: #22234c;
+  touch-action: none;
+}
+.road canvas {
+  display: block;
+  width: 100%;
+  height: clamp(228px, 41vh, 350px);
+  image-rendering: pixelated;
+}
+.road .intro {
+  position: absolute;
+  inset: 0;
+  background: #0d0b2d6b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  text-shadow: 1px 2px #151234;
+  padding: 6px;
+}
+.intro img {
+  animation: bob 0.45s steps(2) infinite alternate;
+}
+.intro h3 {
+  font-size: clamp(20px, 5vw, 27px);
+  color: #ffe06d;
+  letter-spacing: 2px;
+}
+.intro p {
+  max-width: 330px;
+  margin: 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.intro button {
+  color: black;
+  text-shadow: none;
+}
+#sprint .gamebox {
+  gap: 9px;
+}
+#sprint .display b {
+  color: #ffdf73;
+}
+#sprint .route button {
+  height: 42px;
+  font-weight: bold;
+}
+@media (max-width: 420px) {
+  .bgrid button {
+    font-size: 13px;
+  }
+  #bingo .gamebox .btn {
+    font-size: 13px;
+  }
+  .transcript {
+    padding: 11px;
+  }
+}
+
+.shortcut img {
+  height: 54px;
+  object-fit: contain;
+}
+@media (max-height: 650px) {
+  .shortcut img {
+    height: min(8vh, 48px);
+  }
+}
+.runner {
+  left: max(32%, 113px);
+}
+@media (max-width: 410px) {
+  .office {
+    font-size: 11px;
+    padding: 4px 4px 0;
+  }
+  .runner {
+    left: 102px;
+  }
+  .freedom {
+    left: 37%;
+    font-size: 13px;
+  }
+}
+#tasks:has(.task:nth-child(8)) {
+  gap: 2px;
+}
+#resign .letterbox textarea {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,569 @@
+/* 老板键与本地工作簿 */
+#panic {
+  height: 100%;
+  padding: 0 8px 0 6px;
+  gap: 5px;
+  white-space: nowrap;
+  font: bold 14px Tahoma, sans-serif;
+}
+#panic i {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  background: #147645;
+  color: white;
+  box-shadow: inset 1px 1px #83dda1, inset -1px -1px #00401a;
+  font: bold 15px Arial;
+  font-style: normal;
+}
+#book {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #f3f3f3;
+  color: #292929;
+  font: 13px 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  --xl: #217346;
+  --rh: clamp(20px, 2.55vh, 26px);
+  --cw: max(100vw, 1170px);
+  --first: calc((var(--cw) - 56px) * 0.064);
+  --ch: clamp(164px, calc((100dvh - 299px) / 2), 354px);
+}
+#book.on {
+  visibility: visible;
+}
+#book * {
+  transition: none !important;
+  animation: none !important;
+}
+#book svg {
+  display: block;
+  flex: none;
+}
+#book button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  cursor: default;
+}
+#book button:hover {
+  background: #dedede;
+}
+#book button:focus-visible {
+  outline: 1px dotted #888;
+  outline-offset: -2px;
+}
+#book input {
+  height: 24px;
+  width: auto;
+  min-width: 0;
+  display: block;
+  border: 1px solid #c8c8c8;
+  margin: 0;
+  padding: 0 6px;
+  box-shadow: none;
+  outline: 0;
+  background: white;
+  color: #222;
+}
+#book input:focus {
+  border-color: var(--xl);
+}
+.xrow {
+  display: flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+}
+#xCaption {
+  background: var(--xl);
+  color: white;
+  height: 32px;
+  padding: 0 0 0 12px;
+  gap: 4px;
+  position: relative;
+}
+#xCaption button {
+  height: 100%;
+  min-width: 26px;
+}
+#xCaption button:hover {
+  background: #ffffff30;
+}
+#xCaption #xExit:hover {
+  background: #c42b1c;
+}
+#xCaption .xCtrl {
+  width: 43px;
+  font: 17px Arial;
+  margin-left: -4px;
+}
+#xCaption strong {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 400;
+  letter-spacing: 0.15px;
+}
+#xNav {
+  height: 31px;
+  gap: 2px;
+  padding: 0 10px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  overflow: auto;
+  scrollbar-width: none;
+}
+#xNav button {
+  padding: 0 14px;
+  height: 100%;
+  position: relative;
+}
+#xNav button[aria-selected='true'] {
+  font-weight: bold;
+  color: #185c37;
+}
+#xNav button[aria-selected='true']:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  border-bottom: 3px solid #217346;
+}
+#xNav button:last-child {
+  background: #217346;
+  color: white;
+  border-radius: 3px;
+  height: 24px;
+  padding: 0 12px;
+}
+#ribbon {
+  height: 88px;
+  background: #fafafa;
+  border-bottom: 1px solid #cbcbcb;
+  padding: 4px 5px 3px;
+  overflow: auto;
+  scrollbar-width: none;
+  font-size: 12px;
+}
+#ribbon section {
+  height: 100%;
+  border-right: 1px solid #d3d3d3;
+  padding: 1px 7px 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: space-between;
+}
+#ribbon section > small {
+  display: block;
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  line-height: 16px;
+}
+#ribbon button {
+  height: 26px;
+  padding: 2px 4px;
+  min-width: 24px;
+  border-radius: 2px;
+}
+#ribbon .tall {
+  height: 59px;
+  flex-direction: column;
+  line-height: 15px;
+  gap: 2px;
+  padding: 2px 7px;
+}
+#ribbon .xCombo {
+  height: 22px;
+  justify-content: space-between;
+  border: 1px solid #bbb;
+  background: #fff;
+  margin-right: 2px;
+  color: #252525;
+}
+#ribbon .xCombo:hover {
+  border-color: var(--xl);
+}
+#ribbon button.chosen {
+  background: #c6e2d0;
+  outline: 1px solid #7faf91;
+}
+#ribbon .xBars {
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+#ribbon .xLarge {
+  font-size: 16px;
+  line-height: 17px;
+  font-family: Calibri, Arial;
+}
+#formula {
+  height: 35px;
+  padding: 4px 7px;
+  gap: 6px;
+  border-bottom: 1px solid #cacaca;
+  background: #f3f3f3;
+}
+#book #address {
+  width: 99px;
+  text-align: center;
+}
+#formula > div {
+  background: white;
+  border: 1px solid #cbcbcb;
+  height: 24px;
+}
+#formula button {
+  width: 29px;
+  height: 22px;
+  color: #686868;
+  font: 16px Arial;
+}
+#book #expr {
+  flex: 1;
+  font: 14px Calibri, 'Microsoft YaHei', sans-serif;
+}
+#sheetView {
+  position: relative;
+  flex: 1;
+  overflow: scroll;
+  min-height: 0;
+  background: white;
+  outline: none;
+  scrollbar-width: auto;
+  scrollbar-color: #bbb #f1f1f1;
+}
+#surface {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  --line: #d4d4d4;
+}
+#grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  cursor: cell;
+  text-align: right;
+  font: 14px Calibri, 'Microsoft YaHei', sans-serif;
+  white-space: nowrap;
+  color: #20252b;
+}
+#grid th,
+#grid td {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  height: var(--rh);
+  padding: 0 6px;
+  position: relative;
+  overflow: hidden;
+  text-overflow: clip;
+}
+#grid th {
+  background: #f0f0f0;
+  position: sticky;
+  text-align: center;
+  color: #444;
+  z-index: 3;
+  font: 12px 'Segoe UI', sans-serif;
+  border-color: #c0c0c0;
+  cursor: default;
+}
+#grid thead th {
+  top: 0;
+  height: 22px;
+}
+#grid tr th:first-child {
+  left: 0;
+}
+#grid thead th:first-child {
+  z-index: 5;
+  background: linear-gradient(135deg, #eee 58%, #bbb 59% 76%, #eee 76%);
+}
+#grid th.hi {
+  background: #d1e5d9;
+  color: #145f35;
+  font-weight: bold;
+  box-shadow: inset 0 -2px #217346;
+}
+#grid tbody th.hi {
+  box-shadow: inset -2px 0 #217346;
+}
+#grid td.head,
+#grid td.period {
+  text-align: center;
+  font-size: 13px;
+}
+#grid td.barhead {
+  background: #203864;
+  color: white;
+  font: bold 20px 'Microsoft YaHei', sans-serif;
+  letter-spacing: 2px;
+  text-align: center;
+  height: calc(var(--rh) + 15px);
+}
+#grid td.meta {
+  font-size: 12px;
+  background: #e9eff7;
+  color: #244061;
+  text-align: left;
+  white-space: pre;
+  padding-left: 10px;
+}
+#grid td.head {
+  background: #4472c4;
+  color: white;
+  border-color: #9bb4df;
+  font-weight: bold;
+  height: calc(var(--rh) + 5px);
+}
+#grid td.section {
+  background: #2f5597;
+  color: white;
+  text-align: left;
+  padding-left: 12px;
+  font: bold 14px 'Microsoft YaHei', sans-serif;
+  height: calc(var(--rh) + 5px);
+}
+#grid td.band {
+  background-color: #edf3fc;
+}
+#grid td.total {
+  background: #d6e4f8;
+  font-weight: bold;
+  border-top: 1px solid #4978b5;
+  color: #17365d;
+}
+#grid td.sel {
+  box-shadow: inset 0 0 0 2px #13733f;
+}
+#grid td.sel:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  background: #13733f;
+  border: 1px solid white;
+}
+#grid td.neg {
+  color: #bf291c;
+}
+#grid td.pos {
+  color: #087840;
+}
+#book #cellEdit {
+  position: absolute;
+  z-index: 2;
+  border: 2px solid #13733f;
+  font: 14px Calibri, 'Microsoft YaHei', sans-serif;
+}
+#graphs {
+  position: absolute;
+  left: calc(40px + var(--first) * 10 + 12px);
+  top: 32px;
+  width: calc((var(--cw) - 56px) * 0.36 - 23px);
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+#graphs svg {
+  background: white;
+  width: 100%;
+  height: var(--ch);
+  border: 1px solid #c9c9c9;
+  pointer-events: auto;
+}
+#sheetTabs {
+  height: 31px;
+  background: #f5f5f5;
+  overflow: auto;
+  scrollbar-width: none;
+  border-top: 1px solid #ddd;
+}
+#sheetTabs button {
+  height: 100%;
+  padding: 0 15px;
+  border-right: 1px solid #d7d7d7;
+  font-size: 13px;
+}
+#sheetTabs button.current {
+  background: white;
+  color: #116535;
+  font-weight: bold;
+  box-shadow: inset 0 -3px #217346;
+}
+#sheetTabs button.xArrow {
+  padding: 0 9px;
+  border: 0;
+  color: #777;
+}
+#sheetTabs button.newTab {
+  border: 1px solid #888;
+  color: #555;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  font-size: 16px;
+  margin-left: 13px;
+}
+#xStatus {
+  height: 24px;
+  gap: 10px;
+  color: #444;
+  border-top: 1px solid #ddd;
+  padding: 0 12px;
+  font-size: 12px;
+  background: #efefef;
+}
+#xStatus button {
+  padding: 0 5px;
+  height: 100%;
+  font-size: 17px;
+}
+#xStatus input {
+  padding: 0;
+  width: 98px;
+  accent-color: #777;
+  height: 3px;
+  border: 0;
+}
+#xPopup {
+  position: absolute;
+  z-index: 10;
+  background: white;
+  border: 1px solid #bbb;
+  box-shadow: 0 3px 10px #0002;
+  padding: 4px;
+  max-height: 55%;
+  overflow: auto;
+}
+#xPopup button {
+  display: block;
+  text-align: left;
+  padding: 6px 20px;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  #xCaption .xUser,
+  #xStatus .xUser {
+    display: none;
+  }
+  #xCaption strong {
+    font-size: 12px;
+  }
+  #xCaption .xCtrl {
+    width: 32px;
+  }
+}
+@media (max-width: 600px) {
+  #panic {
+    padding: 0 5px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  #panic i {
+    width: 15px;
+    height: 17px;
+    font-size: 12px;
+  }
+  .task:only-child {
+    max-width: 110px;
+  }
+  #xCaption strong {
+    position: static;
+    transform: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #xCaption .xCtrl:not(#xExit),
+  #xCaption button.xQuick,
+  #ribbon section:first-child {
+    display: none;
+  }
+  #xCaption {
+    padding-left: 5px;
+  }
+  #book #address {
+    width: 55px;
+  }
+  #ribbon {
+    height: 80px;
+    padding: 1px;
+  }
+  #xStatus {
+    gap: 4px;
+    padding: 0 4px;
+  }
+  #xStatus input {
+    width: 66px;
+  }
+}
+
+@media (max-width: 1250px) {
+  #grid td.head {
+    font-size: 12px;
+    padding: 0 2px;
+  }
+  #grid td {
+    padding: 0 4px;
+  }
+}
+@media (max-width: 700px) {
+  #grid td.barhead {
+    text-align: left;
+    padding-left: 16px;
+    font-size: 17px;
+  }
+  #grid td.meta {
+    font-size: 11px;
+  }
+  #sheetTabs button {
+    padding: 0 8px;
+  }
+}
+@media (min-width: 940px) {
+  #panic span {
+    display: inline;
+  }
+}
+@media (max-width: 939px) {
+  #panic span {
+    display: none;
+  }
+}
+@media print {
+  #osShell,
+  #xCaption,
+  #ribbon,
+  #xNav,
+  #formula,
+  #sheetTabs,
+  #xStatus {
+    display: none;
+  }
+  #book.on,
+  #sheetView {
+    position: static;
+    display: block;
+    overflow: visible;
+  }
+  #surface {
+    zoom: 0.55 !important;
+  }
+}
